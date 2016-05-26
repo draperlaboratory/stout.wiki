@@ -52,3 +52,8 @@ pip install --upgrade pip
 On the old server, get into the virtual environment and do
 
 pip freeze > requirements.txt
+
+On the new server
+
+pip install -r requirements.txt
+
