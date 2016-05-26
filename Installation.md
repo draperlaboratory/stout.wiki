@@ -67,5 +67,13 @@ pip freeze > requirements.txt
 
 On the new server
 
-pip install -r requirements.txt
+You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
+
+sudo chown -r ~/sites/vtv/virtualenv
+
+Install the python packages
+
+pip install -r ~/sites/vtv/requirements.txt
+
+
 
