@@ -12,5 +12,4 @@ R
 Also need to install Python virtual environment.
 
 `sudo apt-get update
-
 sudo apt-get upgrade`
