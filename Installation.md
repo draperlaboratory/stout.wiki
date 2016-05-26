@@ -33,11 +33,21 @@ Python should be the latest release of version 2, not version 3.
 
 ### Install and Create Virtualenv
 
+Install
+
 `sudo apt-get install python-virtualenv`
+
+Setup
 
 `sudo virtualenv ~/sites/vtv/virtualenv`
 
+Activate
+
+source ~/sites/vtv/virtualenv/bin/activate
+
 ### Get all the packages
+
+pip install --upgrade pip
 
 On the old server, get into the virtual environment and do
 
