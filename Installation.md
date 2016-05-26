@@ -33,7 +33,9 @@ For the MySQL python package
 
 `sudo apt-get install libmysqlclient-dev`
 
+For pandas python package
 
+`sudo apt-get install python-dev`
 
 ## The Python Section
 
