@@ -27,6 +27,8 @@ Also need to install Python virtual environment.
 
 `sudo apt-get upgrade`
 
+`sudo apt-get install mysql-server`
+
 ## The Python Section
 
 Python should be the latest release of version 2, not version 3. 
@@ -48,6 +50,8 @@ source ~/sites/vtv/virtualenv/bin/activate
 ### Get all the packages
 
 pip install --upgrade pip
+
+pip install --upgrade setuptools
 
 On the old server, get into the virtual environment and do
 
