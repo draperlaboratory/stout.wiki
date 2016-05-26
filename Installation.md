@@ -37,6 +37,9 @@ For pandas python package
 
 `sudo apt-get install python-dev`
 
+For CFFI
+`sudo apt-get install libffi-dev`
+
 ## The Python Section
 
 Python should be the latest release of version 2, not version 3. 
