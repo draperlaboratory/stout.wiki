@@ -29,6 +29,12 @@ Also need to install Python virtual environment.
 
 `sudo apt-get install mysql-server`
 
+For the MySQL python package
+
+`sudo apt-get install libmysqlclient-dev`
+
+
+
 ## The Python Section
 
 Python should be the latest release of version 2, not version 3. 
