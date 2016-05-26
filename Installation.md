@@ -15,4 +15,7 @@ Also need to install Python virtual environment.
 
 `sudo apt-get upgrade`
 
-** Install and Create Virtualenv
+## Install and Create Virtualenv
+
+`sudo apt-get install python-virtualenv`
+
