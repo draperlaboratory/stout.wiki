@@ -27,6 +27,8 @@ Also need to install Python virtual environment.
 
 `sudo apt-get upgrade`
 
+`sudo apt-get install nginx`
+
 `sudo apt-get install mysql-server`
 
 You also need to install the following for the python packages
