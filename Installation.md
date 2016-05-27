@@ -108,6 +108,17 @@ Install the python packages
 
 pip install -r ~/sites/vtv/requirements.txt
 
+### Install Django
+
+First, create database with user on MySQL
+
+`$ mysql -u root -p`
+
+`mysql> CREATE DATABASE xdatadb;`
+
+`mysql> CREATE USER 'xdatauser'@'localhost' IDENTIFIED BY '_YourPassword_';`
+
+`mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO 'xdatauser'@'localhost';`
 
 
 
