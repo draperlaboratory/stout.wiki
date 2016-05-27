@@ -31,11 +31,7 @@ Also need to install Python virtual environment.
 
 You also need to install the following for the python packages
 
-`sudo apt-get install build-essential libssl-dev libffi-dev python-dev`
-
-For the MySQL python package:
-
-`sudo apt-get install libmysqlclient-dev`
+`sudo apt-get install build-essential libmysqlclient-dev libssl-dev libffi-dev python-dev`
 
 Maybe this one too:
 
