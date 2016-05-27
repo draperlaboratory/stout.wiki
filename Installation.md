@@ -116,9 +116,9 @@ First, create database with user on MySQL
 
 `mysql> CREATE DATABASE xdatadb;`
 
-`mysql> CREATE USER 'xdatauser'@'localhost' IDENTIFIED BY 'YourPassword';`
+`mysql> CREATE USER xdatauser@localhost IDENTIFIED BY 'YourPassword';`
 
-`mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO 'xdatauser'@'localhost';`
+`mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO xdatauser@localhost;`
 
 
 
