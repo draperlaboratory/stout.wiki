@@ -27,6 +27,8 @@ Also need to install Python virtual environment.
 
 `sudo apt-get upgrade`
 
+`sudo apt-get install git`
+
 `sudo apt-get install nginx`
 
 `sudo apt-get install mysql-server`
@@ -122,7 +124,10 @@ First, create database with user on MySQL
 
 `mysql> FLUSH PRIVILEGES;`
 
+Now we create and configure our Django project:
 
+$ cd ~/sites/vtv
 
+$ git clone https://github.com/draperlaboratory/stout.git
 
 
