@@ -29,21 +29,15 @@ Also need to install Python virtual environment.
 
 `sudo apt-get install mysql-server`
 
+You also need to install the following for the python packages
+
 `sudo apt-get install build-essential libssl-dev libffi-dev python-dev`
 
-For the MySQL python package
+For the MySQL python package:
 
 `sudo apt-get install libmysqlclient-dev`
 
-For pandas python package
-
-`sudo apt-get install python-dev`
-
-For CFFI
-
-`sudo apt-get install libffi-dev`
-
-For cryptography
+Maybe this one too:
 
 `sudo apt-get install openssl`
 
@@ -75,6 +69,37 @@ On the old server, get into the virtual environment and do
 
 pip freeze > requirements.txt
 
+If you inspect requirements.txt, you should see the following packages:
+cffi==1.6.0
+cryptography==1.3.1
+Django==1.7
+django-axes==1.5.0
+django-custom-user==0.6
+django-extensions==1.6.1
+elasticsearch==1.6.0
+enum34==1.1.4
+gunicorn==19.3.0
+idna==2.1
+ipaddress==1.0.16
+MySQL-python==1.2.5
+ndg-httpsclient==0.4.0
+numpy==1.11.0
+pandas==0.18.0
+psycopg2==2.6.1
+pyasn1==0.1.9
+pycparser==2.14
+pycrypto==2.6.1
+pymongo==3.2.2
+pyOpenSSL==16.0.0
+python-dateutil==2.5.3
+pytz==2015.6
+requests==2.9.1
+simplejson==3.8.2
+six==1.10.0
+Twisted==16.1.1
+urllib3==1.10.4
+zope.interface==4.1.3
+
 On the new server
 
 You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
@@ -84,6 +109,7 @@ sudo chown -r ~/sites/vtv/virtualenv
 Install the python packages
 
 pip install -r ~/sites/vtv/requirements.txt
+
 
 
 
