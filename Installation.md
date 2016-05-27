@@ -38,7 +38,12 @@ For pandas python package
 `sudo apt-get install python-dev`
 
 For CFFI
+
 `sudo apt-get install libffi-dev`
+
+For cryptography
+
+`sudo apt-get install openssl`
 
 ## The Python Section
 
