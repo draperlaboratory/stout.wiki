@@ -120,5 +120,9 @@ First, create database with user on MySQL
 
 `mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO xdatauser@localhost;`
 
+`mysql> FLUSH PRIVILEGES;`
+
+
+
 
 
