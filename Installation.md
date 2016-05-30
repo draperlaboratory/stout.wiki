@@ -216,17 +216,21 @@ You should see the same things in the browser.
 
 Create Gunicorn Upstart File:
 
-description "Gunicorn server for stout"
+$ sudo vim /etc/init/gunicorn.conf
 
-start on net-device-up
-stop on shutdown
+Make sure your file has the following content:
 
-respawn
+    description "Gunicorn server for stout"
 
-setuid ubuntu
-chdir /home/ubuntu/sites/testing/source
+    start on net-device-up
+    stop on shutdown
 
-exec ../virtualenv/bin/gunicorn xdata.wsgi
+    respawn
+
+    setuid ubuntu
+    chdir /home/ubuntu/sites/vtv/stout
+
+    exec ../virtualenv/bin/gunicorn xdata.wsgi
 
 
 
