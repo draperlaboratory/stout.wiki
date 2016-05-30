@@ -124,11 +124,11 @@ First, create database with user on MySQL
 
 `mysql> FLUSH PRIVILEGES;`
 
-First, test Django and nginx by creating a test project:
+First, test Django and nginx by creating the skeleton xdata project:
 
 $ cd ~/sites/vtv
 
-$ mkdir xdata && cd $_
+$ mkdir stout && cd $_
 
 $ django-admin.py startproject xdata .
 
@@ -151,7 +151,82 @@ Add STATIC_ROOT information
 
 STATIC_ROOT = os.path.join(BASE_DIR, "static/")
 
+Migrate the initial database schema to our MySQL database:
 
+./manage.py makemigrations
+
+./manage.py migrate
+
+Create an admin user:
+
+./manage.py createsuperuser
+
+You will be prompt with choosing username, email address, and password.
+
+Collect static content:
+
+./manage.py collectstatic
+
+Set up NGINX:
+
+$ sudo vim /etc/nginx/sites-available/stout
+
+Make sure the content is as follows:
+
+server {
+    listen 80;
+    server_name your_server_domain_or_IP;
+
+    location /static/ {
+        root /home/ubuntu/sites/vtv/stout;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+    }
+}
+
+Enable the file by linking it to the sites-enabled directory:
+
+$ sudo rm /etc/nginx/sites-enabled/*
+
+$ sudo ln -s /etc/nginx/sites-available/stout /etc/nginx/sites-enabled
+
+Test Nginx configuration for syntax errors:
+
+$ sudo nginx -t
+
+Restart Nginx:
+
+$sudo service nginx restart
+
+Now back to the Django directory and run server:
+
+$ cd ~/sites/vtv/stout/
+
+$ ./manage.py runserver 0.0.0.0:8000
+
+Now if you open a browser and view http://your_server_domain_or_IP, you should see the Django site. If you view http://your_server_domain_or_IP/admin, you should be able to log in with admin user and password.
+
+Test with Gunicorn:
+
+$ gunicorn --bind 0.0.0.0:8000 xdata.wsgi:application
+
+You should see the same things in the browser.
+
+Create Gunicorn Upstart File:
+
+description "Gunicorn server for stout"
+
+start on net-device-up
+stop on shutdown
+
+respawn
+
+setuid ubuntu
+chdir /home/ubuntu/sites/testing/source
+
+exec ../virtualenv/bin/gunicorn xdata.wsgi
 
 
 
