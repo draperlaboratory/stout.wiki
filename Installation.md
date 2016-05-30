@@ -124,6 +124,38 @@ First, create database with user on MySQL
 
 `mysql> FLUSH PRIVILEGES;`
 
+First, test Django and nginx by creating a test project:
+
+$ cd ~/sites/vtv
+
+$ mkdir xdata && cd $_
+
+$ django-admin.py startproject xdata .
+
+$ vim xdata/settings.py
+
+Edit database information:
+
+DATABASES = {
+'default': {
+         'ENGINE': 'django.db.backends.mysql',
+         'NAME': 'xdatadb',
+         'USER': 'xdatauser',
+         'PASSWORD': 'Your Password',
+         'HOST': 'localhost', #'127.0.0.1',   # Or an IP Address that your DB is hosted on
+         'PORT': '3306',
+    }
+}
+
+Add STATIC_ROOT information
+
+STATIC_ROOT = os.path.join(BASE_DIR, "static/")
+
+
+
+
+
+
 Now we create and configure our Django project:
 
 $ cd ~/sites/vtv
