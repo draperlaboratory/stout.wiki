@@ -26,6 +26,8 @@ The STOUT system provides human-subjects testing experiment administrators with 
 
 # Installing
 
+See the "[Installation](installation)" Notes.
+
 # Using
 
 # Modifying
