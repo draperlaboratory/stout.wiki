@@ -41,11 +41,11 @@ Maybe this one too:
 
 `sudo apt-get install openssl`
 
-## The Python Section
+# The Django Section
 
 Python should be the latest release of version 2, not version 3. 
 
-### Install and Create Virtualenv
+## Install and Create Virtualenv
 
 Install
 
@@ -110,7 +110,7 @@ Install the python packages
 
 pip install -r ~/sites/vtv/requirements.txt
 
-### Install Django
+### Test with Django project
 
 First, create database with user on MySQL
 
@@ -232,7 +232,7 @@ Make sure your file has the following content:
 
     exec ../virtualenv/bin/gunicorn xdata.wsgi
 
-Now we configure the STOUT Django project:
+## Configure the STOUT Django project:
 
 $ cd ~/sites/vtv/stout
 
@@ -248,4 +248,15 @@ $ git pull origin
 
 $ git checkout -b testing origin/testing
 
+Create a secret.py file in ~/sites/vtv/stout, which should look like:
+
+    MY_EMAIL_PASSWORD ='Your_Email_Password'
+    ADMIN_EMAILS = (('Admin', 'admin@xdataonline.com'))
+    MY_SECRET_KEY = 'This_is_generated_when_Django_admin_startproject'
+    MY_DB_PWD = 'Your_Database_Password'
+    MY_ALE_URL = 'For_use_with_UserAle_Should_be_current_server_domain_or_IP'
+
+Now we can run
+
+$ python manage.py migrate
 
