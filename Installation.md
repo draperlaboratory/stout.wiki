@@ -298,4 +298,24 @@ Use the same virtual environment as STOUT, let's make sure we can build the data
 
 Note that MOT is the experiment name. Please replace with your own experiment name.
 
+# The SCOtCH Section
+
+Install R and the rjson library
+
+    $ sudo apt-get install r-base-core
+    $ sudo apt-get install r-cran-rjson
+
+Get SCOtCH from Github
+
+    $ cd ~
+    $ git clone https://github.com/draperlaboratory/SCOtCH.git
+
+Currently, we are using the SCO+CH-stout branch
+
+    $ cd SCOtCH
+    $ git fetch origin
+    $ git checkout -b SCO+CH-stout origin/SCO+CH-stout
+
+In order for SCOtCH to run, we need reference files like codebook.items.csv and codebook.scales.csv. For the 2015_xdata_online experiment, we also need xdatatimelog.csv from the old server. Prepare these files and place them in the SCOtCH folder.
+
 
