@@ -313,5 +313,12 @@ The file should contain the following:
     {"Authorization": "auth_info_from_survey_monkey", "Content-Type": "application/json" }
     {"api_key": "api_key_from_survey_monkey" }
 
+Use the same virtual environment as STOUT, let's make sure we can build the database:
+
+    $ cd ~/smbitBucket/SurveyMongo    
+    $ source ~/sites/vtv/virtualenv/bin/activate
+    $ python surveymongo_build_db.py --name MOT --rebuild
+
+Note that MOT is the experiment name. Please replace with your own experiment name.
 
 
