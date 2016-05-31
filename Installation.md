@@ -287,37 +287,11 @@ Install
 
     $ sudo apt-get install mongodb
 
-Run
+Mongodb should automatically run even on server reboot. If not, Run
 
-    $ sudo service mongod restart
+    $ sudo service mongod restart                                                                                                                                       
 
-To make sure that Mongodb runs every time the server restarts, we can create /etc/init/mongodb.conf with content like:
-
-    # vim: set ft=upstart ts=4 et:
-    description "MongoDB"
-
-    start on runlevel [2345]
-    stop on runlevel [!2345]
-
-    limit nofile 64000 64000
-
-    kill timeout 300 # wait 300s between SIGTERM and SIGKILL.
-
-    pre-start script
-        mkdir -p /var/lib/mongodb/
-        mkdir -p /var/log/mongodb/
-    end script
-
-    script
-        ENABLE_MONGODB="yes"
-        if [ -f /etc/default/mongodb ]; then
-            . /etc/default/mongodb
-        fi
-        if [ "x$ENABLE_MONGODB" = "xyes" ]; then
-            exec start-stop-daemon --start --quiet --chuid mongodb \
-                --exec /usr/bin/mongod -- --config /etc/mongodb.conf
-        fi
-    end script                                                                                                                                        
+## Install and Run SurveyMongo
 
 Get the SurveyMongo code from Github
 
