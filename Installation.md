@@ -258,5 +258,26 @@ Create a secret.py file in ~/sites/vtv/stout, which should look like:
 
 Now we can run
 
-$ python manage.py migrate
+$ python manage.py migrate # for setting up the database
+
+$ python manage.py collectstatic # for generating the css and js files
+
+To make our life easier, we can also create an update script:
+
+$ cd ~sites/vtv/
+$ vim update
+
+    #!/bin/bash
+    sudo service nginx restart
+    sudo service gunicorn restart
+
+$ chmod a+x update
+
+Run the update script to restart the web services:
+
+$ ./update
+
+Now you should see the STOUT Django site, yay!!!
+
+# The SurveyMongo Section
 
