@@ -281,3 +281,37 @@ Now you should see the STOUT Django site, yay!!!
 
 # The SurveyMongo Section
 
+Install Mongodb
+
+    $ sudo apt-get install mongodb
+
+Get the SurveyMongo code from Github
+
+    $ cd ~
+    $ mkdir smbitBucket && cd $_
+    $ git clone https://github.com/draperlaboratory/SurveyMongo.git
+    $ cd SurveyMongo
+    $ git checkout -b bitbucket origin/bitbucket
+
+Also create two more directories in SurveyMongo
+
+    $ cd ~/smbitBucket/SurveyMongo
+    $ mkdir configs # for holding data config files
+    $ mkdir reports # for storing row MasterAnswerTable data
+
+In the configs directory, make sure you put in your experiment config files like 
+    MOT_ConfigFile.csv
+    MOT_TimeConfig.csv
+
+Since SurveyMongo pulls data from Survey Monkey, we need to create a file to store the API key:
+
+    $ cd ~/smbitBucket/SurveyMongo
+    $ vim private_key.txt
+
+The file should contain the following:
+
+    {"Authorization": "auth_info_from_survey_monkey", "Content-Type": "application/json" }
+    {"api_key": "api_key_from_survey_monkey" }
+
+
+
