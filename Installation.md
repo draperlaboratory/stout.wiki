@@ -232,13 +232,20 @@ Make sure your file has the following content:
 
     exec ../virtualenv/bin/gunicorn xdata.wsgi
 
+Now we configure the STOUT Django project:
 
+$ cd ~/sites/vtv/stout
 
+$ git init
 
-Now we create and configure our Django project:
+$ git add .
 
-$ cd ~/sites/vtv
+$ git commit -a -m"Initial Commit from fresh Django project"
 
-$ git clone https://github.com/draperlaboratory/stout.git
+$ git remote add origin https://github.com/draperlaboratory/stout.git
+
+$ git pull origin
+
+$ git checkout -b testing origin/testing
 
 
