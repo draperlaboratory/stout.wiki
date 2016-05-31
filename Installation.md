@@ -86,7 +86,7 @@ On the new server
 
 You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
 
-    $ sudo chown -r ~/sites/vtv/virtualenv
+    $ sudo chown -hR ubuntu:ubuntu ~/sites/vtv/virtualenv
 
 Install the python packages
 
