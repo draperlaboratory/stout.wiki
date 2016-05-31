@@ -1,45 +1,28 @@
 Note: The notes below are for installing on a clean Ubuntu 14.04 server.
 
 # Our Site Structure:
-~/
-
-|- sites
-
-    |- vtv
-
-        |- source
-
-        |- virtualenv
-
+    ~/
+        |- sites
+            |- vtv
+                |- source
+                |- virtualenv
 
 # Required Packages
-Python 2.7
-Django - We will have to see whether we need to install a new one or simply pull from Github
-Mysql
-Nginx
-Gunicorn
-Mongodb
-R
+We need Python 2.7, Django, Mysql, Nginx, Gunicorn, Mongodb, R, Python virtual environment.
 
-Also need to install Python virtual environment.
-
-`sudo apt-get update`
-
-`sudo apt-get upgrade`
-
-`sudo apt-get install git`
-
-`sudo apt-get install nginx`
-
-`sudo apt-get install mysql-server`
+    $ sudo apt-get update
+    $ sudo apt-get upgrade
+    $ sudo apt-get install git
+    $ sudo apt-get install nginx
+    $ sudo apt-get install mysql-server
 
 You also need to install the following for the python packages
 
-`sudo apt-get install build-essential libmysqlclient-dev libssl-dev libffi-dev python-dev`
+    $ sudo apt-get install build-essential libmysqlclient-dev libssl-dev libffi-dev python-dev
 
 Maybe this one too:
 
-`sudo apt-get install openssl`
+    $ sudo apt-get install openssl
 
 # The Django Section
 
@@ -49,174 +32,163 @@ Python should be the latest release of version 2, not version 3.
 
 Install
 
-`sudo apt-get install python-virtualenv`
+    $ sudo apt-get install python-virtualenv`
 
 Setup
 
-`sudo virtualenv ~/sites/vtv/virtualenv`
+    $ sudo virtualenv ~/sites/vtv/virtualenv`
 
 Activate
 
-source ~/sites/vtv/virtualenv/bin/activate
+    $ source ~/sites/vtv/virtualenv/bin/activate
 
 ### Get all the packages
 
-pip install --upgrade pip
-
-pip install --upgrade setuptools
+    $ pip install --upgrade pip
+    $ pip install --upgrade setuptools
 
 On the old server, get into the virtual environment and do
 
-pip freeze > requirements.txt
+    $ pip freeze > requirements.txt
 
 If you inspect requirements.txt, you should see the following packages:
-cffi==1.6.0
-cryptography==1.3.1
-Django==1.7
-django-axes==1.5.0
-django-custom-user==0.6
-django-extensions==1.6.1
-elasticsearch==1.6.0
-enum34==1.1.4
-gunicorn==19.3.0
-idna==2.1
-ipaddress==1.0.16
-MySQL-python==1.2.5
-ndg-httpsclient==0.4.0
-numpy==1.11.0
-pandas==0.18.0
-psycopg2==2.6.1
-pyasn1==0.1.9
-pycparser==2.14
-pycrypto==2.6.1
-pymongo==3.2.2
-pyOpenSSL==16.0.0
-python-dateutil==2.5.3
-pytz==2015.6
-requests==2.9.1
-simplejson==3.8.2
-six==1.10.0
-Twisted==16.1.1
-urllib3==1.10.4
-zope.interface==4.1.3
+    cffi==1.6.0
+    cryptography==1.3.1
+    Django==1.7
+    django-axes==1.5.0
+    django-custom-user==0.6
+    django-extensions==1.6.1
+    elasticsearch==1.6.0
+    enum34==1.1.4
+    gunicorn==19.3.0
+    idna==2.1
+    ipaddress==1.0.16
+    MySQL-python==1.2.5
+    ndg-httpsclient==0.4.0
+    numpy==1.11.0
+    pandas==0.18.0
+    psycopg2==2.6.1
+    pyasn1==0.1.9
+    pycparser==2.14
+    pycrypto==2.6.1
+    pymongo==3.2.2
+    pyOpenSSL==16.0.0
+    python-dateutil==2.5.3
+    pytz==2015.6
+    requests==2.9.1
+    simplejson==3.8.2
+    six==1.10.0
+    Twisted==16.1.1
+    urllib3==1.10.4
+    zope.interface==4.1.3
 
 On the new server
 
 You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
 
-sudo chown -r ~/sites/vtv/virtualenv
+    $ sudo chown -r ~/sites/vtv/virtualenv
 
 Install the python packages
 
-pip install -r ~/sites/vtv/requirements.txt
+    $ pip install -r ~/sites/vtv/requirements.txt
 
 ### Test with Django project
 
 First, create database with user on MySQL
 
-`$ mysql -u root -p`
-
-`mysql> CREATE DATABASE xdatadb;`
-
-`mysql> CREATE USER xdatauser@localhost IDENTIFIED BY 'YourPassword';`
-
-`mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO xdatauser@localhost;`
-
-`mysql> FLUSH PRIVILEGES;`
+    $ mysql -u root -p
+    mysql> CREATE DATABASE xdatadb;
+    mysql> CREATE USER xdatauser@localhost IDENTIFIED BY 'YourPassword';
+    mysql> GRANT ALL PRIVILEGES ON xdatadb.* TO xdatauser@localhost;
+    mysql> FLUSH PRIVILEGES;`
 
 First, test Django and nginx by creating the skeleton xdata project:
 
-$ cd ~/sites/vtv
-
-$ mkdir stout && cd $_
-
-$ django-admin.py startproject xdata .
-
-$ vim xdata/settings.py
+    $ cd ~/sites/vtv
+    $ mkdir stout && cd $_
+    $ django-admin.py startproject xdata .
+    $ vim xdata/settings.py
 
 Edit database information:
 
-DATABASES = {
-'default': {
-         'ENGINE': 'django.db.backends.mysql',
-         'NAME': 'xdatadb',
-         'USER': 'xdatauser',
-         'PASSWORD': 'Your Password',
-         'HOST': 'localhost', #'127.0.0.1',   # Or an IP Address that your DB is hosted on
-         'PORT': '3306',
+    DATABASES = {
+    'default': {
+             'ENGINE': 'django.db.backends.mysql',
+             'NAME': 'xdatadb',
+             'USER': 'xdatauser',
+             'PASSWORD': 'Your Password',
+             'HOST': 'localhost', #'127.0.0.1',   # Or an IP Address that your DB is hosted on
+             'PORT': '3306',
+        }
     }
-}
 
 Add STATIC_ROOT information
 
-STATIC_ROOT = os.path.join(BASE_DIR, "static/")
+    STATIC_ROOT = os.path.join(BASE_DIR, "static/")
 
 Migrate the initial database schema to our MySQL database:
 
-./manage.py makemigrations
-
-./manage.py migrate
+    $ ./manage.py makemigrations
+    $ ./manage.py migrate
 
 Create an admin user:
 
-./manage.py createsuperuser
+    $ ./manage.py createsuperuser
 
 You will be prompt with choosing username, email address, and password.
 
 Collect static content:
 
-./manage.py collectstatic
+    $ ./manage.py collectstatic
 
 Set up NGINX:
 
-$ sudo vim /etc/nginx/sites-available/stout
+    $ sudo vim /etc/nginx/sites-available/stout
 
 Make sure the content is as follows:
 
-server {
-    listen 80;
-    server_name your_server_domain_or_IP;
+    server {
+        listen 80;
+        server_name your_server_domain_or_IP;
+    
+        location /static/ {
+            root /home/ubuntu/sites/vtv/stout;
+        }
 
-    location /static/ {
-        root /home/ubuntu/sites/vtv/stout;
+        location / {
+            proxy_pass http://127.0.0.1:8000;
+        }
     }
-
-    location / {
-        proxy_pass http://127.0.0.1:8000;
-    }
-}
 
 Enable the file by linking it to the sites-enabled directory:
 
-$ sudo rm /etc/nginx/sites-enabled/*
-
-$ sudo ln -s /etc/nginx/sites-available/stout /etc/nginx/sites-enabled
+    $ sudo rm /etc/nginx/sites-enabled/*
+    $ sudo ln -s /etc/nginx/sites-available/stout /etc/nginx/sites-enabled
 
 Test Nginx configuration for syntax errors:
 
-$ sudo nginx -t
+    $ sudo nginx -t
 
 Restart Nginx:
 
-$sudo service nginx restart
+    $ sudo service nginx restart
 
 Now back to the Django directory and run server:
 
-$ cd ~/sites/vtv/stout/
-
-$ ./manage.py runserver 0.0.0.0:8000
+    $ cd ~/sites/vtv/stout/
+    $ ./manage.py runserver 0.0.0.0:8000
 
 Now if you open a browser and view http://your_server_domain_or_IP, you should see the Django site. If you view http://your_server_domain_or_IP/admin, you should be able to log in with admin user and password.
 
 Test with Gunicorn:
 
-$ gunicorn --bind 0.0.0.0:8000 xdata.wsgi:application
+    $ gunicorn --bind 0.0.0.0:8000 xdata.wsgi:application
 
 You should see the same things in the browser.
 
 Create Gunicorn Upstart File:
 
-$ sudo vim /etc/init/gunicorn.conf
+    $ sudo vim /etc/init/gunicorn.conf
 
 Make sure your file has the following content:
 
@@ -234,19 +206,13 @@ Make sure your file has the following content:
 
 ## Configure the STOUT Django project:
 
-$ cd ~/sites/vtv/stout
-
-$ git init
-
-$ git add .
-
-$ git commit -a -m"Initial Commit from fresh Django project"
-
-$ git remote add origin https://github.com/draperlaboratory/stout.git
-
-$ git pull origin
-
-$ git checkout -b testing origin/testing
+    $ cd ~/sites/vtv/stout
+    $ git init
+    $ git add .
+    $ git commit -a -m"Initial Commit from fresh Django project"
+    $ git remote add origin https://github.com/draperlaboratory/stout.git
+    $ git pull origin
+    $ git checkout -b testing origin/testing
 
 Create a secret.py file in ~/sites/vtv/stout, which should look like:
 
@@ -258,24 +224,27 @@ Create a secret.py file in ~/sites/vtv/stout, which should look like:
 
 Now we can run
 
-$ python manage.py migrate # for setting up the database
-
-$ python manage.py collectstatic # for generating the css and js files
+    $ python manage.py migrate # for setting up the database
+    $ python manage.py collectstatic # for generating the css and js files
 
 To make our life easier, we can also create an update script:
 
-$ cd ~sites/vtv/
-$ vim update
+    $ cd ~sites/vtv/
+    $ vim update
+
+Put in the following content:
 
     #!/bin/bash
     sudo service nginx restart
     sudo service gunicorn restart
 
-$ chmod a+x update
+Make it executable:
+
+    $ chmod a+x update
 
 Run the update script to restart the web services:
 
-$ ./update
+    $ ./update
 
 Now you should see the STOUT Django site, yay!!!
 
