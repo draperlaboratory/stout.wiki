@@ -469,6 +469,10 @@ Start logstash
 
     $ /opt/logstash/bin/logstash -f /home/ubuntu/sites/vtv/stout/static/test-ale/conf/xdata.conf
 
+Now if you perform tasks on the webiste, you should see logs in the logstash terminal.
+
+
+
 
 
 
