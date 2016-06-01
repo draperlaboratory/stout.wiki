@@ -380,7 +380,7 @@ Contents should be like:
 
             root /home/ubuntu/sites/vtv/static;
 
-            location /static/ {
+            location /static {
                 alias /home/ubuntu/sites/vtv/static;
             }
 
