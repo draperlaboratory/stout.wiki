@@ -443,6 +443,19 @@ Now we can restart the web server:
     $ mkdir -p server
     $ mkdir -p conf
 
+Get the code from Github
+
+    $ cd ~/
+    $ git clone https://github.com/draperlaboratory/user-ale.git
+
+Copy from user-ale to test-ale
+
+    $ cp -r user-ale/demo/client/* sites/vtv/stout/static/test-ale/client/
+    $ cp user-ale/demo/dashboard/files/twisted_app.py sites/vtv/stout/static/test-ale/server/
+    $ cp user-ale/demo/dashboard/files/config/xdata.conf sites/vtv/stout/static/test-ale/conf/
+
+Note: The code on Github needs a lot of manual tweeking. Might just grab from production server until Github is updated.
+
 
 
 
