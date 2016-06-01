@@ -456,6 +456,18 @@ Copy from user-ale to test-ale
 
 Note: The code on Github needs a lot of manual tweeking. Might just grab from production server until Github is updated.
 
+Make sure to start elastic search:
+
+    $ sudo service elasticsearch start
+
+Run server twist script
+
+    $ sudo -E /home/ubuntu/sites/vtv/virtualenv/bin/twistd -y /home/ubuntu/sites/vtv/stout/static/test-ale/server/twisted_app.py
+
+Start logstash
+
+    $ /opt/logstash/bin/logstash -f /home/ubuntu/sites/vtv/stout/static/test-ale/conf/xdata.conf
+
 
 
 
