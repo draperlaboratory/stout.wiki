@@ -318,4 +318,35 @@ Currently, we are using the SCO+CH-stout branch
 
 In order for SCOtCH to run, we need reference files like codebook.items.csv and codebook.scales.csv. For the 2015_xdata_online experiment, we also need xdatatimelog.csv from the old server. Prepare these files and place them in the SCOtCH folder.
 
+# The User Ale Section
+
+## Get dependencies:
+
+Refer to the User-Ale [installation script](https://github.com/draperlaboratory/user-ale/blob/master/demo/dashboard/scripts/install.sh).
+
+Install openjdk
+
+    $ sudo -E apt-get update
+    $ sudo apt-get -y install openjdk-7-jdk
+
+Install Elasticsearch
+
+    $ wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add - 
+    $ echo "deb http://packages.elastic.co/elasticsearch/2.x/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-2.x.list 
+    $ sudo -E apt-get update 
+    $ sudo -E apt-get -y install elasticsearch
+
+Install Logstash
+
+    $ echo "deb http://packages.elastic.co/logstash/2.2/debian stable main" | sudo tee -a /etc/apt/sources.list.d/logstash-2.2.x.list
+    $ sudo -E apt-get update
+    $ sudo -E apt-get -y install logstash
+
+Install Kibana
+
+    $ echo "deb http://packages.elastic.co/kibana/4.5/debian stable main" | sudo tee -a /etc/apt/sources.list.d/kibana-4.5.x.list
+    $ sudo -E apt-get update
+    $ sudo -E apt-get -y install kibana
+
+Create log directory to store send_logs
 
