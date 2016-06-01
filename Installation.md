@@ -358,9 +358,11 @@ Create log directory to store send_logs
 
 ## Configure Nginx
 
-Edit the Nginx config file to have contents like:
+Edit the Nginx config file 
 
-`$ sudo vim /etc/nginx/sites-enabled/stout`
+    $ sudo vim /etc/nginx/sites-enabled/stout
+
+Contents should be like:
 
         # Redirect any non-HTTP traffic to HTTPS
         server {
@@ -414,5 +416,24 @@ Edit the Nginx config file to have contents like:
             }
 
         }
+
+Create the directory for SSL certificates:
+
+    $ mkdir ~/certs && cd $_
+
+Make sure to place the SSL certificates in here.
+
+Also create password protection for kibana:
+
+    $ sudo apt-get install apache2-utils
+    $ sudo htpasswd -c /etc/nginx/conf.d/xdata.htpasswd xdataadmin
+
+You will be asked to set password.
+
+Now we can restart the web server:
+
+    $ cd ~/sites/vtv
+    $ ./update
+
 
 
