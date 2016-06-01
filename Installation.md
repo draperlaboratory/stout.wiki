@@ -360,7 +360,7 @@ Create log directory to store send_logs
 
 Edit the Nginx config file to have contents like:
 
-    $ sudo vim /etc/nginx/sites-enabled/stout
+`$ sudo vim /etc/nginx/sites-enabled/stout`
 
         # Redirect any non-HTTP traffic to HTTPS
         server {
