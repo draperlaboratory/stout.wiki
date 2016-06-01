@@ -435,5 +435,14 @@ Now we can restart the web server:
     $ cd ~/sites/vtv
     $ ./update
 
+## Install User Ale
+
+    $ cd ~/sites/vtv/stout/static
+    $ mkdir test-ale && cd $_
+    $ mkdir -p client
+    $ mkdir -p server
+    $ mkdir -p conf
+
+
 
 
