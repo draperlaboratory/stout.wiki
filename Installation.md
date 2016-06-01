@@ -350,3 +350,69 @@ Install Kibana
 
 Create log directory to store send_logs
 
+    $ sudo mkdir /var/log/xdata
+    $ sudo touch /var/log/xdata/xdata.log
+    $ sudo touch /var/log/xdata/xdata-v2.log
+    $ sudo touch /var/log/xdata/xdata-v3.log
+    $ sudo touch /var/log/xdata/xdata-error.log
+
+## Configure Nginx
+
+Edit the Nginx config file to have contents like:
+
+    $ sudo vim /etc/nginx/sites-enabled/stout
+
+        # Redirect any non-HTTP traffic to HTTPS
+        server {
+            listen         80;
+            server_name    stout-vtv.dsra.io;
+            return         301 https://$server_name$request_uri;
+        }
+
+        server {
+            listen   443;
+            server_name stout-vtv.dsra.io 54.165.25.19;
+            ssl    on;
+            ssl_certificate    /home/ubuntu/certs/stout.dsra.io.bundle.crt;
+            ssl_certificate_key    /home/ubuntu/certs/dsra.io.key;
+
+            root /home/ubuntu/sites/vtv/static;
+
+            location /static/ {
+                alias /home/ubuntu/sites/vtv/static;
+            }
+
+            location ~ (/app/kibana|/bundles/|/kibana4|/status|/plugins|/elasticsearch) {
+                proxy_pass http://localhost:5601;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+                proxy_set_header Host $host;
+                rewrite /kibana4/(.*)$ /$1 break;
+
+                # HTTP Basic Auth
+                auth_basic "Restricted Access";
+                auth_basic_user_file /etc/nginx/conf.d/xdata.htpasswd;
+            }
+
+            location /send_log {
+                # Proxy pass to the logging interface
+                proxy_pass http://localhost:5050/send_log;
+            }
+
+            location /test {
+                # Proxy pass to the log testing interface
+                proxy_pass http://localhost:8080/test;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+                proxy_set_header Host $host;
+            }
+
+            location / {
+                proxy_pass http://127.0.0.1:8000;
+            }
+
+        }
+
+
