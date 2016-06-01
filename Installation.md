@@ -456,9 +456,10 @@ Copy from user-ale to test-ale
 
 Note: The code on Github needs a lot of manual tweeking. Might just grab from production server until Github is updated.
 
-Make sure to start elastic search:
+Make sure to start elastic search and kibana:
 
-    $ sudo service elasticsearch start
+    $ sudo service elasticsearch restart
+    $ sudo service kibana restart
 
 Run server twist script
 
