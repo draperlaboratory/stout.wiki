@@ -290,7 +290,11 @@ The file should contain the following:
     {"Authorization": "auth_info_from_survey_monkey", "Content-Type": "application/json" }
     {"api_key": "api_key_from_survey_monkey" }
 
-Use the same virtual environment as STOUT, let's make sure we can build the database:
+Use the same virtual environment as STOUT. Edit ~/sites/vtv/stout/op_tasks/surveyMongoUpdate.sh to make sure that
+
+    venvPath=$rootDIR/sites/vtv/virtualenv
+
+Let's make sure we can build the database:
 
     $ cd ~/smbitBucket/SurveyMongo    
     $ source ~/sites/vtv/virtualenv/bin/activate
@@ -470,6 +474,14 @@ Start logstash
     $ /opt/logstash/bin/logstash -f /home/ubuntu/sites/vtv/stout/static/test-ale/conf/xdata.conf
 
 Now if you perform tasks on the webiste, you should see logs in the logstash terminal.
+
+# Test Survey Mongo and SCOtCH
+
+    $ cd /home/ubuntu/sites/vtv/stout
+    $ touch op_tasks/SM_LOCK
+    $ ./op_tasks/surveyMongoUpdate.sh 'MOT' '2015_public_xdataonline'
+
+You should see Mot_mat.csv in ~/smbitBucket/SurveyMongo/reports. You should also see MasterAnswerTable.csv in ~/SCOtCH.
 
 
 
