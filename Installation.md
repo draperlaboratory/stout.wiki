@@ -42,55 +42,24 @@ Activate
 
     $ source ~/sites/vtv/virtualenv/bin/activate
 
+You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
+
+    $ sudo chown -hR ubuntu:ubuntu ~/sites/vtv/virtualenv
+
 ### Get all the packages
 
     $ pip install --upgrade pip
     $ pip install --upgrade setuptools
 
-On the old server, get into the virtual environment and do
+Get the package list from https://github.com/draperlaboratory/stout/blob/testing/requirements.txt and save it under ~/sites/vtv
 
-    $ pip freeze > requirements.txt
-
-If you inspect requirements.txt, you should see the following packages:
-    cffi==1.6.0
-    cryptography==1.3.1
-    Django==1.7
-    django-axes==1.5.0
-    django-custom-user==0.6
-    django-extensions==1.6.1
-    elasticsearch==1.6.0
-    enum34==1.1.4
-    gunicorn==19.3.0
-    idna==2.1
-    ipaddress==1.0.16
-    MySQL-python==1.2.5
-    ndg-httpsclient==0.4.0
-    numpy==1.11.0
-    pandas==0.18.0
-    psycopg2==2.6.1
-    pyasn1==0.1.9
-    pycparser==2.14
-    pycrypto==2.6.1
-    pymongo==3.2.2
-    pyOpenSSL==16.0.0
-    python-dateutil==2.5.3
-    pytz==2015.6
-    requests==2.9.1
-    simplejson==3.8.2
-    six==1.10.0
-    Twisted==16.1.1
-    urllib3==1.10.4
-    zope.interface==4.1.3
-
-On the new server
-
-You may want to first change owner of the virtualenv directory so that you don't have to run sudo all the time:
-
-    $ sudo chown -hR ubuntu:ubuntu ~/sites/vtv/virtualenv
-
-Install the python packages
+Install the python packages:
 
     $ pip install -r ~/sites/vtv/requirements.txt
+
+You can use the following command to inspect which packages you've installed:
+
+    $ pip freeze
 
 ### Test with Django project
 
@@ -482,7 +451,6 @@ Now if you perform tasks on the webiste, you should see logs in the logstash ter
     $ ./op_tasks/surveyMongoUpdate.sh 'MOT' '2015_public_xdataonline'
 
 You should see Mot_mat.csv in ~/smbitBucket/SurveyMongo/reports. You should also see MasterAnswerTable.csv in ~/SCOtCH.
-
 
 
 
