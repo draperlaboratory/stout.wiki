@@ -447,18 +447,18 @@ Now we can restart the web server:
     $ mkdir -p server
     $ mkdir -p conf
 
-Get the code from Github
+Get the code from Github, use the stout branch
 
     $ cd ~/
     $ git clone https://github.com/draperlaboratory/user-ale.git
+    $ git fetch origin
+    $ git checkout -b stout origin/stout
 
 Copy from user-ale to test-ale
 
     $ cp -r user-ale/demo/client/* sites/vtv/stout/static/test-ale/client/
     $ cp user-ale/demo/dashboard/files/twisted_app.py sites/vtv/stout/static/test-ale/server/
     $ cp user-ale/demo/dashboard/files/config/xdata.conf sites/vtv/stout/static/test-ale/conf/
-
-Note: The code on Github needs a lot of manual tweeking. Might just grab from production server until Github is updated.
 
 Make sure to start elastic search and kibana:
 
