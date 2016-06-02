@@ -51,7 +51,7 @@ You may want to first change owner of the virtualenv directory so that you don't
     $ pip install --upgrade pip
     $ pip install --upgrade setuptools
 
-Get the package list from https://github.com/draperlaboratory/stout/blob/testing/requirements.txt and save it under ~/sites/vtv
+Get the package list from https://github.com/draperlaboratory/stout/blob/testing/requirements.txt and save it in ~/sites/vtv/requirements.txt
 
 Install the python packages:
 
@@ -451,7 +451,6 @@ Now if you perform tasks on the webiste, you should see logs in the logstash ter
     $ ./op_tasks/surveyMongoUpdate.sh 'MOT' '2015_public_xdataonline'
 
 You should see Mot_mat.csv in ~/smbitBucket/SurveyMongo/reports. You should also see MasterAnswerTable.csv in ~/SCOtCH.
-
 
 
 
