@@ -8,7 +8,7 @@ Note: The notes below are for installing on a clean Ubuntu 14.04 server.
                 |- virtualenv
 
 # Required Packages
-We need Python 2.7, Django, Mysql, Nginx, Gunicorn, Mongodb, R, Python virtual environment.
+We need Python 2.7, Django, Mysql, Nginx, Gunicorn, Mongodb, R, Python virtual environment:
 
     $ sudo apt-get update
     $ sudo apt-get upgrade
@@ -16,11 +16,11 @@ We need Python 2.7, Django, Mysql, Nginx, Gunicorn, Mongodb, R, Python virtual e
     $ sudo apt-get install nginx
     $ sudo apt-get install mysql-server
 
-You also need to install the following for the python packages
+You also need to install the following python packages:
 
     $ sudo apt-get install build-essential libmysqlclient-dev libssl-dev libffi-dev python-dev
 
-Maybe this one too:
+If not already present:
 
     $ sudo apt-get install openssl
 
