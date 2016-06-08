@@ -32,11 +32,11 @@ Python should be the latest release of version 2, not version 3.
 
 Install
 
-    $ sudo apt-get install python-virtualenv`
+    $ sudo apt-get install python-virtualenv
 
 Setup
 
-    $ sudo virtualenv ~/sites/vtv/virtualenv`
+    $ sudo virtualenv ~/sites/vtv/virtualenv
 
 Activate
 
@@ -100,9 +100,10 @@ Migrate the initial database schema to our MySQL database:
     $ ./manage.py makemigrations
     $ ./manage.py migrate
 
-Create an admin user:
+Create an admin user and add default data:
 
-    $ ./manage.py createsuperuser
+    $ ./manage.py syncdb
+    $ ./manage.py populate_db
 
 You will be prompt with choosing username, email address, and password.
 
